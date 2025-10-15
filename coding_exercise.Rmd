@@ -1,0 +1,33 @@
+---
+title: "coding_exercise"
+author: "Micheal_Gartland"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+source("setup.R")
+```
+
+```{r}
+data("knz_bison")
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
