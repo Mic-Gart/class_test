@@ -17,13 +17,50 @@ source("setup.R")
 data("knz_bison")
 ```
 
+1. Create a new column in the bison data set that calculates the individual's age at the time of observation.
+
+```{r}
+data_1 <- knz_bison %>%
+  mutate(age_obs = rec_year -animal_yob)
+```
+
+
+
+2. Write a function that will first filter the bison data set based on any user-specified weight threshold (returning the filtered data set)
+
+```{r}
+weight <- function(x) {
+  filter(data_1, animal_weight < x)
+}
+
+data_w <- weight(900)
+```
 
 
 
 
 
+3. Create a box plot showing weight distribution between male and female bison, and then conduct a t-test to see if weight is significantly different between males and females
 
 
+```{r}
+data_1 %>%
+  ggplot() +
+  geom_boxplot(mapping = aes(x = animal_sex, y = animal_weight))
+```
+
+```{r}
+data_1 %>%
+  levene_test(animal_weight ~ animal_sex)
+#not equal variance
+```
+
+```{r}
+data_1 %>%
+  t_test(animal_weight ~ animal_sex, var.equal = FALSE, detailed = TRUE)
+```
+
+with a p-value of 6.95e-5, we can show that there is a statistically significant difference in weight between males and females.
 
 
 
